@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 
 type Props = { mode: "login" | "registro"; next?: string; notice?: string };
@@ -24,58 +23,67 @@ function translateError(message: string) {
 }
 
 export function AuthForm({ mode, next, notice }: Props) {
-  const router = useRouter();
+  
   const isLogin = mode === "login";
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(notice ?? null);
   const [info, setInfo] = useState<string | null>(null);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    setError(null);
-    setInfo(null);
+  e.preventDefault();
+  const formEl = e.currentTarget;
+  setError(null);
+  setInfo(null);
 
-    const form = new FormData(e.currentTarget);
-    const email = String(form.get("email") ?? "").trim();
-    const password = String(form.get("password") ?? "");
-    const name = String(form.get("name") ?? "").trim();
+  const form = new FormData(formEl);
+  const email = String(form.get("email") ?? "").trim();
+  const password = String(form.get("password") ?? "");
+  const name = String(form.get("name") ?? "").trim();
 
-    if (!isLogin && password.length < 8) {
-      setError("La contraseña debe tener al menos 8 caracteres.");
+  const clearPassword = () => {
+    const field = formEl.elements.namedItem("password");
+    if (field instanceof HTMLInputElement) field.value = "";
+  };
+
+  if (!isLogin && password.length < 8) {
+    setError("La contraseña debe tener al menos 8 caracteres.");
+    return;
+  }
+
+  setLoading(true);
+  const supabase = createClient();
+
+  if (isLogin) {
+    const { error } = await supabase.auth.signInWithPassword({ email, password });
+    if (error) {
+      setError(translateError(error.message));
+      clearPassword();
+      setLoading(false);
       return;
     }
-
-    setLoading(true);
-    const supabase = createClient();
-
-    if (isLogin) {
-      const { error } = await supabase.auth.signInWithPassword({ email, password });
-      if (error) {
-        setError(translateError(error.message));
-        setLoading(false);
-        return;
-      }
-    } else {
-      const { data, error } = await supabase.auth.signUp({
-        email,
-        password,
-        options: { data: { name } },
-      });
-      if (error) {
-        setError(translateError(error.message));
-        setLoading(false);
-        return;
-      }
-      if (!data.session) {
-        setInfo("Cuenta creada. Revisa tu correo para confirmarla y luego inicia sesión.");
-        setLoading(false);
-        return;
-      }
+  } else {
+    const { data, error } = await supabase.auth.signUp({
+      email,
+      password,
+      options: { data: { name } },
+    });
+    if (error) {
+      setError(translateError(error.message));
+      clearPassword();
+      setLoading(false);
+      return;
     }
-
-    router.push(safeNext(next));
-    router.refresh();
+    if (!data.session) {
+      setInfo("Cuenta creada. Revisa tu correo para confirmarla y luego inicia sesión.");
+      clearPassword();
+      setLoading(false);
+      return;
+    }
   }
+
+  // Recarga completa: borra el estado en memoria y evita que queden datos de otra sesión.
+  window.location.assign(safeNext(next));
+}
 
   return (
     <>

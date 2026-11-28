@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { buttonClass, inputClass } from "@/components/form-styles";
 
@@ -13,7 +12,6 @@ function translateError(message: string) {
 }
 
 export function ResetForm() {
-  const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -40,9 +38,7 @@ export function ResetForm() {
       setLoading(false);
       return;
     }
-
-    router.push("/chat");
-    router.refresh();
+    window.location.assign("/chat");
   }
 
   return (

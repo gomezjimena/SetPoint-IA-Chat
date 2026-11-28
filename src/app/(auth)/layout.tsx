@@ -15,7 +15,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
         <ThemeToggle />
       </header>
       <div className="relative z-10 flex flex-1 items-center justify-center px-4 pb-12">
-        <div className="relative w-full max-w-md rounded-3xl border border-border bg-surface p-8 shadow-xl">
+        <div className="relative w-full max-w-md rounded-3xl border border-border bg-surface p-6 shadow-xl sm:p-8 [&_h1]:pr-10">
           <Link
             href="/"
             aria-label="Cerrar y volver al inicio"

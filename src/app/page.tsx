@@ -6,11 +6,11 @@ import { CourtLines } from "@/components/court-lines";
 import { VolleyBall } from "@/components/volley-ball";
 
 const btnPrimary =
-  "inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 font-semibold text-primary-foreground transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+  "inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:px-6 sm:py-3 sm:text-base";
 const btnGhost =
-  "inline-flex items-center gap-2 rounded-full border border-border bg-surface px-6 py-3 font-semibold text-foreground transition hover:bg-surface-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+  "inline-flex items-center gap-2 rounded-full border border-border bg-surface px-4 py-2.5 text-sm font-semibold text-foreground transition hover:bg-surface-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:px-6 sm:py-3 sm:text-base";
 
-const modalities = [
+  const modalities = [
   {
     icon: LayoutGrid,
     title: "Piso",
@@ -51,9 +51,9 @@ export default function Home() {
     <div className="relative overflow-hidden">
       <CourtLines className="pointer-events-none absolute left-1/2 top-24 w-[1200px] max-w-none -translate-x-1/2 text-foreground opacity-[0.06]" />
 
-      <header className="relative z-10 mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
-        <Logo />
-        <nav className="flex items-center gap-3">
+     <header className="relative z-10 mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-4 sm:px-6 sm:py-5">
+        <Logo className="text-xl sm:text-2xl" />
+        <nav className="flex items-center gap-2 sm:gap-3">
           <ThemeToggle />
           <Link href="/login" className="hidden px-3 py-2 font-medium hover:underline sm:inline">
             Iniciar sesión
