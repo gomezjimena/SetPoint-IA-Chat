@@ -9,6 +9,8 @@ import { generateReply } from "@/lib/ai";
 import { DEFAULT_CONVERSATION_TITLE } from "@/lib/labels";
 import { MAX_CONTEXT_MESSAGES, MAX_MESSAGE_LENGTH } from "@/lib/validation";
 
+export const maxDuration = 60;
+
 type Ctx = { params: Promise<{ id: string }> };
 
 export async function POST(request: Request, { params }: Ctx) {

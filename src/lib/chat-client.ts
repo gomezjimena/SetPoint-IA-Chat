@@ -9,16 +9,26 @@ export class ApiError extends Error {
   }
 }
 
-async function request<T>(url: string, init?: RequestInit): Promise<T> {
+async function request<T>(url: string, init?: RequestInit, timeoutMs = 65_000): Promise<T> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+
   let res: Response;
   try {
     res = await fetch(url, {
       ...init,
+      signal: controller.signal,
       headers: { "Content-Type": "application/json", ...init?.headers },
     });
-  } catch {
+  } catch (e) {
+    if (e instanceof DOMException && e.name === "AbortError") {
+      throw new ApiError(0, "La respuesta está tardando demasiado. Inténtalo de nuevo.");
+    }
     throw new ApiError(0, "No pudimos conectar con el servidor. Revisa tu conexión.");
+  } finally {
+    clearTimeout(timer);
   }
+
   const data = await res.json().catch(() => ({}));
   if (!res.ok) throw new ApiError(res.status, data?.error ?? "Ocurrió un error inesperado.");
   return data as T;

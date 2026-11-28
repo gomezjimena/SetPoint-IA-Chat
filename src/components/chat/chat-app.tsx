@@ -11,6 +11,7 @@ import { ModalitySwitch } from "@/components/chat/modality-switch";
 import { ApiError, chatApi } from "@/lib/chat-client";
 import { DEFAULT_CONVERSATION_TITLE } from "@/lib/labels";
 import type { ConversationItem, MessageItem, Modality } from "@/types/chat";
+import { ConfirmDialog } from "@/components/chat/confirm-dialog";
 
 type Props = {
   user: { name: string; role: "ADMIN" | "USER" };
@@ -28,6 +29,8 @@ export function ChatApp({ user, initialConversations }: Props) {
   const [loadingConv, setLoadingConv] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [pendingDelete, setPendingDelete] = useState<ConversationItem | null>(null);
+  const [deleting, setDeleting] = useState(false);
 
   const requestedRef = useRef<string | null>(null);
   const tempCounter = useRef(0);
@@ -70,20 +73,27 @@ export function ChatApp({ user, initialConversations }: Props) {
     }
   }
 
-  async function deleteConversation(id: string) {
-    const target = conversations.find((c) => c.id === id);
-    if (!window.confirm(`¿Retirar «${target?.title ?? "este partido"}» del historial? No se puede deshacer.`)) {
-      return;
-    }
-    setError(null);
-    try {
-      await chatApi.deleteConversation(id);
-      setConversations((prev) => prev.filter((c) => c.id !== id));
-      if (id === activeId) newChat();
-    } catch (e) {
-      handleError(e);
-    }
+  function requestDelete(id: string) {
+  const target = conversations.find((c) => c.id === id);
+  if (target) setPendingDelete(target);
+}
+
+async function confirmDelete() {
+  if (!pendingDelete) return;
+  const id = pendingDelete.id;
+  setDeleting(true);
+  setError(null);
+  try {
+    await chatApi.deleteConversation(id);
+    setConversations((prev) => prev.filter((c) => c.id !== id));
+    if (id === activeId) newChat();
+  } catch (e) {
+    handleError(e);
+  } finally {
+    setDeleting(false);
+    setPendingDelete(null);
   }
+}
 
   async function changeModality(next: Modality) {
     if (!activeId) {
@@ -156,7 +166,7 @@ export function ChatApp({ user, initialConversations }: Props) {
         onClose={() => setSidebarOpen(false)}
         onNew={newChat}
         onSelect={selectConversation}
-        onDelete={deleteConversation}
+        onDelete={requestDelete}
       />
 
       <section className="flex min-w-0 flex-1 flex-col">
@@ -206,6 +216,15 @@ export function ChatApp({ user, initialConversations }: Props) {
 
         <Composer value={input} onChange={setInput} onSend={() => send(input)} disabled={sending} />
       </section>
+      <ConfirmDialog
+        open={pendingDelete !== null}
+        title="¿Retirar este partido?"
+        description={`«${pendingDelete?.title ?? ""}» y todos sus mensajes se eliminarán de tu historial. Esta acción no se puede deshacer.`}
+        confirmLabel="Retirar partido"
+        loading={deleting}
+        onConfirm={confirmDelete}
+        onCancel={() => setPendingDelete(null)}
+      />
     </div>
   );
 }
