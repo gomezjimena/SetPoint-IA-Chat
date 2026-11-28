@@ -1,26 +1,63 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #fbf6ec;
+  --surface: #ffffff;
+  --surface-2: #f3ebda;
+  --foreground: #10243e;
+  --muted: #55667c;
+  --border: #e4d9c3;
+  --primary: #0f2a4a;
+  --primary-foreground: #ffffff;
+  --accent: #e8590c;
+  --sky: #2b8fd0;
+}
+
+.dark {
+  --background: #0a1426;
+  --surface: #101e36;
+  --surface-2: #16284a;
+  --foreground: #eef3fa;
+  --muted: #93a3bc;
+  --border: #1f3254;
+  --primary: #ff7a3d;
+  --primary-foreground: #0a1426;
+  --accent: #c6f432;
+  --sky: #4cc3ff;
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-sky: var(--sky);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-barlow), ui-sans-serif, system-ui, sans-serif;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+}
+
+@keyframes serve {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-28px); }
+}
+
+.animate-serve {
+  animation: serve 1.1s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-serve { animation: none; }
 }
