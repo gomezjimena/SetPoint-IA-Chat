@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import { Trash2 } from "lucide-react";
+import { useEffect, useId, useRef } from "react";
+import { ShieldCheck, Trash2 } from "lucide-react";
 
 type Props = {
   open: boolean;
@@ -9,6 +9,8 @@ type Props = {
   description: string;
   confirmLabel: string;
   cancelLabel?: string;
+  loadingLabel?: string;
+  variant?: "danger" | "primary";
   loading?: boolean;
   onConfirm: () => void;
   onCancel: () => void;
@@ -20,11 +22,16 @@ export function ConfirmDialog({
   description,
   confirmLabel,
   cancelLabel = "Cancelar",
+  loadingLabel = "Procesando…",
+  variant = "danger",
   loading = false,
   onConfirm,
   onCancel,
 }: Props) {
   const ref = useRef<HTMLDialogElement>(null);
+  const uid = useId();
+  const danger = variant === "danger";
+  const Icon = danger ? Trash2 : ShieldCheck;
 
   useEffect(() => {
     const dialog = ref.current;
@@ -36,8 +43,8 @@ export function ConfirmDialog({
   return (
     <dialog
       ref={ref}
-      aria-labelledby="confirm-title"
-      aria-describedby="confirm-desc"
+      aria-labelledby={`${uid}-title`}
+      aria-describedby={`${uid}-desc`}
       onCancel={(e) => {
         e.preventDefault();
         if (!loading) onCancel();
@@ -48,13 +55,17 @@ export function ConfirmDialog({
       className="m-auto w-[calc(100%-2rem)] max-w-md rounded-3xl border border-border bg-surface p-0 text-foreground shadow-2xl backdrop:bg-black/50 backdrop:backdrop-blur-sm"
     >
       <div className="p-6">
-        <div className="flex size-12 items-center justify-center rounded-full bg-red-500/15 text-red-600 dark:text-red-300">
-          <Trash2 className="size-6" />
+        <div
+          className={`flex size-12 items-center justify-center rounded-full ${
+            danger ? "bg-red-500/15 text-red-600 dark:text-red-300" : "bg-accent/15 text-accent"
+          }`}
+        >
+          <Icon className="size-6" />
         </div>
-        <h2 id="confirm-title" className="mt-4 font-display text-3xl font-extrabold uppercase leading-none">
+        <h2 id={`${uid}-title`} className="mt-4 font-display text-3xl font-extrabold uppercase leading-none">
           {title}
         </h2>
-        <p id="confirm-desc" className="mt-3 text-muted">
+        <p id={`${uid}-desc`} className="mt-3 text-muted">
           {description}
         </p>
 
@@ -72,9 +83,13 @@ export function ConfirmDialog({
             type="button"
             onClick={onConfirm}
             disabled={loading}
-            className="rounded-full bg-red-600 px-5 py-2.5 font-semibold text-white transition hover:bg-red-700 disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600"
+            className={`rounded-full px-5 py-2.5 font-semibold transition disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 ${
+              danger
+                ? "bg-red-600 text-white hover:bg-red-700 focus-visible:outline-red-600"
+                : "bg-primary text-primary-foreground hover:opacity-90 focus-visible:outline-accent"
+            }`}
           >
-            {loading ? "Retirando…" : confirmLabel}
+            {loading ? loadingLabel : confirmLabel}
           </button>
         </div>
       </div>

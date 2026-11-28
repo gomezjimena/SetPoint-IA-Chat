@@ -1,10 +1,11 @@
 "use client";
 
-import { Plus, Trash2, X } from "lucide-react";
+import { Plus, Trash2, X, ShieldCheck } from "lucide-react";
 import { Logo } from "@/components/logo";
 import { SignOutButton } from "@/components/sign-out-button";
 import { HISTORY_LABEL, MODALITY_LABELS, NEW_CHAT_LABEL } from "@/lib/labels";
 import type { ConversationItem } from "@/types/chat";
+import Link from "next/link";
 
 type Props = {
   conversations: ConversationItem[];
@@ -89,6 +90,17 @@ export function Sidebar({ conversations, activeId, open, busy, user, onClose, on
             </ul>
           )}
         </nav>
+
+            {user.role === "ADMIN" && (
+            <div className="px-4 pb-3">
+              <Link
+                href="/admin"
+                className="flex items-center justify-center gap-2 rounded-full border border-border px-4 py-2.5 text-sm font-semibold transition hover:bg-surface-2"
+              >
+                <ShieldCheck className="size-4" /> Panel de administración
+              </Link>
+            </div>
+          )}
 
         <div className="flex items-center justify-between gap-2 border-t border-border p-4">
           <div className="min-w-0">

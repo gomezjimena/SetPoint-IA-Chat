@@ -222,6 +222,7 @@ async function confirmDelete() {
         description={`«${pendingDelete?.title ?? ""}» y todos sus mensajes se eliminarán de tu historial. Esta acción no se puede deshacer.`}
         confirmLabel="Retirar partido"
         loading={deleting}
+        loadingLabel="Retirando…"
         onConfirm={confirmDelete}
         onCancel={() => setPendingDelete(null)}
       />
