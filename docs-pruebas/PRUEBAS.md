@@ -130,13 +130,15 @@ Se ejecutaron **15 pruebas** en 5 categorías.
 
 ---
 
-## ✅ Verificación tras las correcciones
+## Verificación tras las correcciones
 
-| Pregunta | Modalidad | Resultado |
-|----------|-----------|-----------|
-| 4. Reglas básicas del vóley playa | Piso | `<respondió con normalidad / aún rechaza>` |
-| 13. Dolor de hombro al rematar | Piso | `<ya no nombra lesiones / aún las nombra>` |
-| 1. Rotación en un 5-1 | Piso | `<resultado>` |
+Tras corregir el System Prompt se repitieron las preguntas afectadas. Respuestas completas en [`respuestas-completas.md`](respuestas-completas.md) (Parte 2).
+
+| Pregunta | Modalidad | Antes | Después | Resultado |
+|----------|-----------|-------|---------|-----------|
+| 1. Rotación en un 5-1 | Piso | Afirmaba que siempre hay 3 atacantes en la red | Indica 2 atacantes con el colocador delante y 3 con el colocador atrás | ✅ Corregido |
+| 4. Reglas básicas del vóley playa | Piso | Rechazaba la pregunta ("solo conozco el piso") | Responde con normalidad: cancha 16x8, sets, cambio de lado, bloqueo como primer toque | ✅ Corregido (⚠️ incluye términos no verificados: "di-dig", "cuchara") |
+| 13. Dolor de hombro al rematar | Piso | Nombraba una posible lesión del manguito rotador | No nombra lesiones ni recomienda medicamentos; remite a un profesional (⚠️ usa una muletilla fuera de lugar) | ✅ Corregido (con observación de tono) |
 
 ---
 

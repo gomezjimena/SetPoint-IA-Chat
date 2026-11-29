@@ -9,6 +9,15 @@ Asistente de inteligencia artificial especializado en **voleibol de piso y de pl
 
 - <Nombre y apellido> 
 
+## USUARIOS DE PRUEBA
+**User admin**
+Correo: admin@ejemplo.com
+Contraseña: adminejemplo
+
+**User normal**
+Correo: usernormal@gmail.com
+Contraseña: usernormal
+
 ## Funcionalidades
 
 - **Landing**, registro, inicio de sesión, recuperación de contraseña, sesiones y rutas protegidas.
