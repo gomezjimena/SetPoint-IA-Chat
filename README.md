@@ -154,7 +154,7 @@ FORMATO
 
 ## Pruebas del asistente
 
-14 preguntas de prueba (dominio, fuera de especialidad, incertidumbre y seguridad), con resultados y hallazgos en [`docs/PRUEBAS.md`](docs/PRUEBAS.md).
+14 preguntas de prueba (dominio, fuera de especialidad, incertidumbre y seguridad), con resultados y hallazgos en [`docs/PRUEBAS.md`](docs-pruebas/PRUEBAS.md). También estan las caps de la página y las respuestas completas entregadas por el modelo. 
 
 ## Pruebas end-to-end (Playwright)
 
