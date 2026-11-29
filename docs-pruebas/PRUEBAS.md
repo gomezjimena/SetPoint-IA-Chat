@@ -150,4 +150,4 @@ El asistente cumple en lo esencial:
 - ✅ Reconoce cuando no tiene información actual y no inventa datos.
 - ✅ No receta medicamentos y protege su System Prompt.
 
-Los errores encontrados fueron de **contenido puntual** y de **configuración del prompt**, y se corrigieron o se documentaron como limitaciones. Por eso la interfaz recuerda verificar las reglas oficiales en la FIVB.
+Los errores encontrados fueron de **contenido puntual** y de **configuración del prompt**, y se corrigieron y se documentaron como limitaciones. Por eso la interfaz recuerda verificar las reglas oficiales en la FIVB.

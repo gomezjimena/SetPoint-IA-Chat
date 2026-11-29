@@ -4,11 +4,13 @@ import { useState } from "react";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
 import { buttonClass, inputClass } from "@/components/form-styles";
+import { useHydrated } from "@/lib/use-hydrated";
 
 export function RecoverForm() {
   const [loading, setLoading] = useState(false);
   const [sent, setSent] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const hydrated = useHydrated();
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -43,7 +45,7 @@ export function RecoverForm() {
           Revisa también la carpeta de spam.
         </p>
       ) : (
-        <form onSubmit={onSubmit} className="mt-6 space-y-4">
+        <form onSubmit={onSubmit} method="post" className="mt-6 space-y-4">
           <label className="block text-sm font-medium">
             Correo
             <input name="email" type="email" required autoComplete="email" className={inputClass} />
@@ -53,7 +55,7 @@ export function RecoverForm() {
               {error}
             </p>
           )}
-          <button type="submit" disabled={loading} className={buttonClass}>
+          <button type="submit" disabled={loading || !hydrated} className={buttonClass}>
             {loading ? "Enviando…" : "Enviar enlace"}
           </button>
         </form>

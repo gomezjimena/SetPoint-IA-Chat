@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { buttonClass, inputClass } from "@/components/form-styles";
+import { useHydrated } from "@/lib/use-hydrated";
 
 function translateError(message: string) {
   const m = message.toLowerCase();
@@ -14,6 +15,7 @@ function translateError(message: string) {
 export function ResetForm() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const hydrated = useHydrated();
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -48,7 +50,7 @@ export function ResetForm() {
       </h1>
       <p className="mt-2 text-muted">Elige una contraseña nueva para volver a la cancha.</p>
 
-      <form onSubmit={onSubmit} className="mt-6 space-y-4">
+      <form onSubmit={onSubmit} method="post" className="mt-6 space-y-4">
         <label className="block text-sm font-medium">
           Nueva contraseña
           <input name="password" type="password" required minLength={8} autoComplete="new-password" className={inputClass} />
@@ -62,7 +64,7 @@ export function ResetForm() {
             {error}
           </p>
         )}
-        <button type="submit" disabled={loading} className={buttonClass}>
+        <button type="submit" disabled={loading || !hydrated} className={buttonClass}>
           {loading ? "Guardando…" : "Guardar contraseña"}
         </button>
       </form>

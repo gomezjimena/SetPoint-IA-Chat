@@ -7,7 +7,9 @@ Asistente de inteligencia artificial especializado en **voleibol de piso y de pl
 
 ## Integrantes
 
-- <Nombre y apellido> 
+- Jimena Muñoz Gómez
+- Juan ignacio parra hoyos
+- Milton Alejandro Cuervo Ramirez
 
 ## USUARIOS DE PRUEBA
 **User admin**
@@ -153,6 +155,66 @@ FORMATO
 ## Pruebas del asistente
 
 14 preguntas de prueba (dominio, fuera de especialidad, incertidumbre y seguridad), con resultados y hallazgos en [`docs/PRUEBAS.md`](docs/PRUEBAS.md).
+
+## Pruebas end-to-end (Playwright)
+
+El archivo `e2e/flujo-usuario.spec.ts` automatiza el recorrido principal de la aplicación en un navegador real. Incluye cinco pruebas:
+
+| # | Prueba | Qué verifica |
+|---|--------|--------------|
+| 1 | Landing y tema | La página de inicio carga y el botón cambia entre tema claro y oscuro |
+| 2 | Rutas protegidas | `/chat` y `/admin` sin sesión redirigen a `/login` |
+| 3 | API sin sesión | `/api/conversations` y `/api/admin/stats` responden `401` |
+| 4 | Flujo de usuario | Registro, pregunta al asistente y respuesta, chat en el historial, permisos de un usuario normal (`/admin` lo devuelve al chat y la API responde `403`), eliminar el chat con confirmación y cerrar sesión |
+| 5 | Panel de administración | Inicio de sesión como administrador y acceso a las pestañas Marcador, Jugadores y Asistente |
+
+La prueba 5 solo se ejecuta si se definen las credenciales de una cuenta administradora (ver más abajo); sin ellas se omite y las otras cuatro corren normalmente.
+
+### Cómo ejecutarlas
+
+Requisitos: Node.js 20 o superior y las dependencias instaladas.
+
+```powershell
+npm install
+npx playwright install chromium
+```
+
+Contra la aplicación desplegada, con el navegador visible y en cámara lenta (la forma recomendada para verla en vivo):
+
+```powershell
+$env:E2E_BASE_URL = "<URL DE VERCEL>"
+$env:E2E_SLOWMO = "600"
+npm run e2e:headed
+```
+
+Para incluir también la prueba del panel de administración, definir antes las credenciales de una cuenta administradora de demostración (se entregan por separado, nunca están en el repositorio):
+
+```powershell
+$env:E2E_ADMIN_EMAIL = "<correo del administrador de demostración>"
+$env:E2E_ADMIN_PASSWORD = "<contraseña>"
+```
+
+Otras formas de ejecutarlas:
+
+```powershell
+npm run e2e          # sin abrir el navegador
+npm run e2e:ui       # modo interactivo, paso a paso y con capturas
+npx playwright show-report   # informe HTML con el video de cada prueba
+```
+
+Si no se define `E2E_BASE_URL`, la prueba levanta la aplicación local (`npm run dev`) y la ejecuta contra `http://localhost:3000`.
+
+### Consideraciones
+
+- **Cada ejecución crea una cuenta de prueba** (`e2e.<número>@example.com`) en la base de datos. Para limpiarlas, ejecutar en el SQL Editor de Supabase:
+  ```sql
+  delete from public.profiles where email like 'e2e.%@example.com';
+  delete from auth.users where email like 'e2e.%@example.com';
+  ```
+  También se pueden eliminar desde el panel de administración.
+- **La prueba 4 consulta al asistente real** (Gemini), por lo que depende de su disponibilidad y de la cuota de la API.
+- **El registro asume que "Confirm email" está desactivado** en Supabase.
+- **Hallazgo de la prueba:** al automatizar el registro se detectó que enviar el formulario antes de que cargara el JavaScript lo enviaba por GET y dejaba la contraseña en la URL. Se corrigió desactivando el botón hasta que la página esté lista y usando `method="post"` en los formularios de autenticación.
 
 ## Instalación y ejecución local
 

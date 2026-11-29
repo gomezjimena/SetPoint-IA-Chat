@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
+import { useHydrated } from "@/lib/use-hydrated";
 
 type Props = { mode: "login" | "registro"; next?: string; notice?: string };
 
@@ -28,6 +29,7 @@ export function AuthForm({ mode, next, notice }: Props) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(notice ?? null);
   const [info, setInfo] = useState<string | null>(null);
+  const hydrated = useHydrated();
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
   e.preventDefault();
@@ -96,7 +98,7 @@ export function AuthForm({ mode, next, notice }: Props) {
           : "Crea tu cuenta y empieza tu primera partida."}
       </p>
 
-      <form onSubmit={onSubmit} className="mt-6 space-y-4">
+      <form onSubmit={onSubmit} method="post" className="mt-6 space-y-4">
         {!isLogin && (
           <label className="block text-sm font-medium">
             Nombre
@@ -140,7 +142,7 @@ export function AuthForm({ mode, next, notice }: Props) {
 
         <button
           type="submit"
-          disabled={loading}
+          disabled={loading || !hydrated}
           className="w-full rounded-full bg-primary px-6 py-3 font-semibold text-primary-foreground transition hover:opacity-90 disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
           {loading ? "Preparando el chat…" : isLogin ? "Entrar" : "Crear cuenta"}
